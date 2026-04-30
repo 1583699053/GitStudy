@@ -1,6 +1,6 @@
 # GitStudy — 通过 AI 互动学习 GitHub 开源项目
 
-> 输入任意 GitHub 项目地址，AI 自动识别核心代码文件、生成中文注释、设计学习题目、开启代码对话，让学习开源项目像做题一样简单。
+> 输入任意 GitHub 项目地址，AI 自动识别核心代码文件、生成中文注释、设计学习题目、开启代码对话，让学习开源项目像做题一样简单。商业版网址：www.gitstudy.top
 
 ![GitStudy Cover](docs/cover.png)
 
