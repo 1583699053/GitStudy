@@ -1,0 +1,319 @@
+/* ============================================================
+   代码实验室 (LabMode) —— Beta
+   配色：继承首页的赛博蓝紫绿，整体暗底高对比
+   控件/按钮 → lab-controls.css
+   模板/项目/特定实验 → lab-templates.css
+   ============================================================ */
+
+.lab-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: radial-gradient(ellipse at top, #121a33 0%, #070b1a 55%, #030410 100%);
+  color: #e7ecff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* 防止 lab 打开时背后页面出现滚动条 */
+body:has(.lab-root) {
+  overflow: hidden;
+}
+
+.lab-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
+}
+
+/* -------- 顶栏 -------- */
+.lab-topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.12);
+  background: linear-gradient(90deg, rgba(10, 18, 40, 0.8), rgba(18, 26, 56, 0.6));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.lab-topbar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cfd8ff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.18s;
+}
+
+.lab-topbar-back:hover {
+  background: rgba(0, 212, 255, 0.12);
+  border-color: rgba(0, 212, 255, 0.4);
+  color: #fff;
+}
+
+.lab-topbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #fff;
+}
+
+.lab-topbar-title svg { color: #00d4ff; }
+
+.lab-topbar-beta {
+  padding: 2px 8px;
+  background: linear-gradient(90deg, #7c3aed, #00d4ff);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 999px;
+  margin-left: 2px;
+}
+
+.lab-topbar-tabs {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+}
+
+.lab-topbar-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: transparent;
+  border: none;
+  color: rgba(231, 236, 255, 0.65);
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.18s;
+}
+
+.lab-topbar-tab:hover {
+  color: #fff;
+}
+
+.lab-topbar-tab.active {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(124, 58, 237, 0.2));
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0, 212, 255, 0.35);
+}
+
+/* -------- 主体 -------- */
+.lab-body {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px clamp(20px, 4vw, 40px) 40px;
+}
+
+.lab-intro {
+  max-width: 960px;
+  margin: 0 auto 24px;
+  text-align: left;
+}
+
+.lab-intro-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(0, 212, 255, 0.12);
+  color: #7edcff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  margin-bottom: 12px;
+}
+
+.lab-intro-title {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  background: linear-gradient(120deg, #fff 0%, #7edcff 60%, #b49bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lab-intro-desc {
+  margin: 0;
+  max-width: 720px;
+  color: rgba(231, 236, 255, 0.72);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.lab-intro-desc strong {
+  color: #7edcff;
+  font-weight: 600;
+}
+
+/* -------- MoonsLab 网格 -------- */
+.moons-lab {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.moons-lab-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .moons-lab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-panel {
+  background: linear-gradient(155deg, rgba(18, 25, 50, 0.82), rgba(10, 15, 35, 0.9));
+  border: 1px solid rgba(0, 212, 255, 0.16);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 8px 28px -12px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.lab-panel-controls {
+  gap: 12px;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* -------- 可视化面板 -------- */
+.lab-panel-viz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  overflow: hidden;
+}
+
+.lab-canvas-wrap,
+.lab-chart-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.lab-canvas-header,
+.lab-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+.lab-canvas-title,
+.lab-chart-title {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: rgba(231, 236, 255, 0.78);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.lab-canvas-legend {
+  flex: 0 1 auto;
+  text-align: right;
+  font-size: 11px;
+  color: rgba(231, 236, 255, 0.55);
+  display: inline-flex;
+  align-items: center;
+}
+
+.lab-canvas-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.lab-canvas {
+  max-width: 100%;
+  border-radius: 10px;
+  background: #0b1020;
+  border: 1px solid rgba(0, 212, 255, 0.12);
+  box-shadow: 0 0 22px -10px rgba(0, 212, 255, 0.35);
+  display: block;
+  margin: 0 auto;
+}
+
+.lab-canvas-hint {
+  font-size: 11px;
+  color: rgba(231, 236, 255, 0.45);
+  line-height: 1.5;
+}
+
+.lab-chart-svg {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  background: rgba(11, 16, 32, 0.85);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lab-chart-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: rgba(231, 236, 255, 0.7);
+}
+
+.lab-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.lab-chart-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.lab-chart-empty {
+  text-align: center;
+  color: rgba(231, 236, 255, 0.4);
+  font-size: 12px;
+  padding: 10px;
+}

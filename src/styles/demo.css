@@ -1,0 +1,71 @@
+/* 演示模式样式 */
+
+.demo-mode-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+  color: #fff;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.demo-mode-banner button {
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.demo-mode-banner button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 主页显示时隐header */
+.app.show-homepage .header,
+.app.show-homepage .search-section {
+  display: none;
+}
+
+/* 演示模式header 调整 */
+.app.demo-mode .header {
+  margin-top: 44px;
+}
+
+/* 演示模式禁用样式 */
+.demo-disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+.explain-btn.demo-disabled-hint {
+  position: relative;
+}
+
+.explain-btn.demo-disabled-hint:hover::after {
+  content: '演示模式下仅第一个文件可解读';
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.9);
+  color: #fff;
+  font-size: 11px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 100;
+}

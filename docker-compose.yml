@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  gitstudy:
+    build: .
+    ports:
+      - "52339:52339"
+    environment:
+      - AI_BASE_URL=${AI_BASE_URL:-https://api.openai.com/v1}
+      - AI_API_KEY=${AI_API_KEY}
+      - AI_MODEL=${AI_MODEL:-gpt-4}
+      - DISABLE_AUTH=${DISABLE_AUTH:-true}
+      - USE_DATABASE=${USE_DATABASE:-true}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - GITHUB_MIRROR_URL=${GITHUB_MIRROR_URL:-https://ghfast.top/https://github.com}
+      - HTTP_PROXY=${HTTP_PROXY}
+      - HTTPS_PROXY=${HTTPS_PROXY}
+    volumes:
+      - ./data:/app/data
+      - /home/panzq/node-v20.12.2-linux-x64:/usr/local/node:ro
+    restart: unless-stopped

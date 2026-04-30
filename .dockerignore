@@ -1,0 +1,13 @@
+node_modules
+data
+.git
+.github
+.vscode
+PLAN.md
+CHANGELOG.md
+TRACKING.md
+README.md
+*.md
+dist
+.env
+.env.local

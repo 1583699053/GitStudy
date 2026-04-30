@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitStudy 管理后台</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a1a; color: #e0e0e0; font-family: -apple-system, sans-serif; min-height: 100vh; }
+.login-page, .admin-page { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+h1 { color: #667eea; margin-bottom: 24px; font-size: 22px; }
+h2 { color: #fff; margin: 24px 0 12px; font-size: 16px; }
+
+.login-box { max-width: 360px; margin: 80px auto; }
+.login-box input { width: 100%; padding: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 14px; margin-bottom: 12px; outline: none; }
+.login-box input:focus { border-color: #667eea; }
+
+.btn { padding: 10px 20px; background: linear-gradient(135deg, #667eea, #764ba2); border: none; border-radius: 8px; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
+.btn:hover { opacity: 0.85; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+.btn-copy { background: rgba(255,255,255,0.1); }
+.btn-copy:hover { background: rgba(255,255,255,0.15); }
+
+.gen-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.gen-row label { font-size: 13px; color: rgba(255,255,255,0.5); }
+.gen-row select, .gen-row input[type="number"] { padding: 8px 12px; background: #1a1a2e; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #fff; font-size: 13px; outline: none; color-scheme: dark; }
+.gen-row select option { background: #1a1a2e; color: #fff; }
+.gen-row select { min-width: 100px; }
+.gen-row input[type="number"] { width: 80px; }
+
+.msg { padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-top: 8px; }
+.msg.ok { background: rgba(74,222,128,0.1); color: #4ade80; }
+.msg.err { background: rgba(248,113,113,0.1); color: #f87171; }
+.hidden { display: none; }
+
+.card-group { margin-bottom: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
+.card-group-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.06); }
+.card-group-title { font-size: 13px; font-weight: 600; color: #fbbf24; }
+.card-group-count { font-size: 11px; color: rgba(255,255,255,0.35); margin-left: 8px; }
+.card-group-actions { display: flex; gap: 6px; }
+.card-group textarea { width: 100%; min-height: 100px; background: rgba(0,0,0,0.3); border: none; color: #4ade80; font-family: monospace; font-size: 13px; padding: 12px; resize: vertical; outline: none; line-height: 1.8; }
+.cards-empty { text-align: center; padding: 40px; color: rgba(255,255,255,0.2); font-size: 13px; }
+.refresh-row { margin-bottom: 12px; }
+</style>
+</head>
+<body>
+
+<div id="loginPage" class="login-page">
+  <div class="login-box">
+    <h1>🔐 GitStudy 管理后台</h1>
+    <input type="password" id="keyInput" placeholder="输入管理密钥" />
+    <button class="btn" onclick="doLogin()" style="width:100%">进入</button>
+    <div id="loginMsg"></div>
+  </div>
+</div>
+
+<div id="adminPage" class="admin-page hidden">
+  <h1>⚙️ GitStudy 管理后台</h1>
+
+  <h2>生成卡密</h2>
+  <div class="gen-row">
+    <label>面额</label>
+    <select id="genYuan">
+      <option value="1">¥1 (30积分)</option>
+      <option value="5">¥5 (165积分)</option>
+      <option value="20">¥20 (690积分)</option>
+      <option value="50" selected>¥50 (1800积分)</option>
+      <option value="100">¥100 (3600积分)</option>
+      <option value="500">¥500 (19500积分)</option>
+    </select>
+    <label>数量</label>
+    <input type="number" id="genCount" value="10" min="1" max="500" />
+    <button class="btn" onclick="genCards()">生成</button>
+  </div>
+  <div id="genMsg"></div>
+
+  <h2>卡密列表（未使用）</h2>
+  <div class="refresh-row" style="display:flex;gap:10px;align-items:center;margin-bottom:12px;">
+    <label style="font-size:13px;color:rgba(255,255,255,0.5)">面额</label>
+    <select id="filterYuan" onchange="loadCards()" style="padding:8px 12px;background:#1a1a2e;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#fff;font-size:13px;outline:none;color-scheme:dark;min-width:120px;">
+      <option value="1">¥1 (30积分)</option>
+      <option value="5">¥5 (165积分)</option>
+      <option value="20">¥20 (690积分)</option>
+      <option value="50">¥50 (1800积分)</option>
+      <option value="100">¥100 (3600积分)</option>
+      <option value="500">¥500 (19500积分)</option>
+    </select>
+    <button class="btn btn-sm" onclick="loadCards()">🔄 刷新</button>
+    <span id="cardsCount" style="font-size:12px;color:rgba(255,255,255,0.35);margin-left:auto;"></span>
+  </div>
+  <div class="cards-area" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;">
+    <textarea id="cardsText" style="width:100%;min-height:260px;background:rgba(0,0,0,0.3);border:none;color:#4ade80;font-family:monospace;font-size:13px;padding:12px;resize:vertical;outline:none;line-height:1.8;" readonly placeholder="选择面额后加载..."></textarea>
+    <div style="padding:8px 12px;text-align:right;">
+      <button class="btn btn-sm btn-copy" onclick="copyCards()">📋 复制全部</button>
+    </div>
+  </div>
+
+  <h2 style="margin-top:32px;">GitHub Token 轮询状态</h2>
+  <div style="font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:10px;line-height:1.6;">
+    显示当前加载到的 GitHub Token 数量，以及每个 Token 的剩余额度。<br/>
+    验证轮询：触发几次业务（搜索仓库 / 打开文件）后点刷新，若 <b>多个 Token 的 remaining 都在减少</b>，就说明轮询生效。
+  </div>
+  <div class="refresh-row" style="display:flex;gap:10px;align-items:center;margin-bottom:12px;">
+    <button class="btn btn-sm" onclick="loadGhTokens()">🔄 刷新状态</button>
+    <span id="ghInfo" style="font-size:12px;color:rgba(255,255,255,0.4);"></span>
+  </div>
+  <div id="ghTable" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;font-size:12px;color:rgba(255,255,255,0.7);">
+    点击刷新查看...
+  </div>
+</div>
+
+<script>
+let ADMIN_KEY = '';
+const API = '/api/auth';
+let ghPrev = {};
+
+function doLogin() {
+  ADMIN_KEY = document.getElementById('keyInput').value.trim();
+  if (!ADMIN_KEY) return;
+  fetch(`${API}?action=list-cards&adminKey=${encodeURIComponent(ADMIN_KEY)}`)
+    .then(r => {
+      if (r.status === 403) throw new Error('密钥错误');
+      return r.json();
+    })
+    .then(() => {
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('adminPage').classList.remove('hidden');
+      loadCards();
+      loadGhTokens();
+    })
+    .catch(e => {
+      document.getElementById('loginMsg').innerHTML = `<div class="msg err">${e.message}</div>`;
+    });
+}
+
+document.getElementById('keyInput').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+async function genCards() {
+  const yuan = document.getElementById('genYuan').value;
+  const count = document.getElementById('genCount').value;
+  const msgEl = document.getElementById('genMsg');
+  msgEl.innerHTML = '<div class="msg ok">生成中...</div>';
+  try {
+    const r = await fetch(`${API}?action=gen-cards`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ adminKey: ADMIN_KEY, yuan: Number(yuan), count: Number(count) }),
+    });
+    const text = await r.text();
+    if (!r.ok) throw new Error(text);
+    const lines = text.trim().split('\n').filter(Boolean);
+    msgEl.innerHTML = `<div class="msg ok">成功生成 ${lines.length} 张 ¥${yuan} 卡密</div>`;
+    loadCards();
+  } catch(e) {
+    msgEl.innerHTML = `<div class="msg err">${e.message}</div>`;
+  }
+}
+
+async function loadCards() {
+  const yuan = document.getElementById('filterYuan').value;
+  const textarea = document.getElementById('cardsText');
+  const countEl = document.getElementById('cardsCount');
+  textarea.value = '加载中...';
+  try {
+    const r = await fetch(`${API}?action=list-cards&adminKey=${encodeURIComponent(ADMIN_KEY)}&yuan=${yuan}`);
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || '加载失败');
+    const cards = data.cards || [];
+    textarea.value = cards.map(c => c.code).join('\n');
+    countEl.textContent = `${cards.length} 张`;
+  } catch(e) {
+    textarea.value = '加载失败: ' + e.message;
+    countEl.textContent = '';
+  }
+}
+
+function copyCards() {
+  const textarea = document.getElementById('cardsText');
+  navigator.clipboard.writeText(textarea.value).then(() => {
+    const btn = event.target;
+    const old = btn.textContent;
+    btn.textContent = '✅ 已复制';
+    setTimeout(() => btn.textContent = old, 2000);
+  });
+}
+
+function fmtReset(ts) {
+  if (!ts) return '-';
+  const d = new Date(ts * 1000);
+  const now = Date.now();
+  const diff = Math.max(0, d.getTime() - now);
+  const min = Math.floor(diff / 60000);
+  return `${d.toLocaleTimeString()} (剩 ${min}m)`;
+}
+
+async function loadGhTokens() {
+  const tableEl = document.getElementById('ghTable');
+  const infoEl = document.getElementById('ghInfo');
+  tableEl.innerHTML = '加载中...';
+  try {
+    const r = await fetch(`${API}?action=github-tokens&adminKey=${encodeURIComponent(ADMIN_KEY)}`);
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || '加载失败');
+
+    infoEl.textContent = `来源: ${data.source || '未配置'} · 共 ${data.count} 个 token · counter=${data.counter}`;
+
+    if (!data.count) {
+      tableEl.innerHTML = '<div style="color:#f87171;">未配置任何 GitHub Token。请在 Vercel 设置 GITHUB_TOKENS（逗号分隔多个）。</div>';
+      return;
+    }
+
+    const rows = data.tokens.map(t => {
+      const prev = ghPrev[t.index] || {};
+      const core = t.core || {};
+      const search = t.search || {};
+      const delta = (prev.coreUsed != null && core.used != null)
+        ? (core.used - prev.coreUsed) : null;
+      const deltaHtml = delta != null
+        ? `<span style="color:${delta > 0 ? '#4ade80' : 'rgba(255,255,255,0.25)'};font-weight:600;">${delta > 0 ? '+' + delta : '0'}</span>`
+        : '<span style="color:rgba(255,255,255,0.25);">-</span>';
+      const statusHtml = t.status === 200
+        ? '<span style="color:#4ade80;">OK</span>'
+        : `<span style="color:#f87171;">${t.status || 'ERR'}</span>`;
+      const errorHtml = t.error
+        ? `<div style="color:#f87171;font-size:11px;margin-top:4px;">${t.error}</div>`
+        : '';
+
+      return `
+        <div style="padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.08);">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span style="font-family:monospace;color:#fbbf24;font-weight:600;min-width:32px;">#${t.index}</span>
+            <span style="font-family:monospace;color:rgba(255,255,255,0.6);min-width:120px;">${t.prefix}</span>
+            <span>${statusHtml}</span>
+            <span style="color:rgba(255,255,255,0.5);">core: <b style="color:#fff;">${core.remaining ?? '-'}</b>/${core.limit ?? '-'} (used ${core.used ?? '-'} ${deltaHtml})</span>
+            <span style="color:rgba(255,255,255,0.5);">search: <b style="color:#fff;">${search.remaining ?? '-'}</b>/${search.limit ?? '-'}</span>
+            <span style="color:rgba(255,255,255,0.4);font-size:11px;">reset: ${fmtReset(core.reset)}</span>
+          </div>
+          ${errorHtml}
+        </div>
+      `;
+    }).join('');
+
+    tableEl.innerHTML = rows + `
+      <div style="margin-top:10px;font-size:11px;color:rgba(255,255,255,0.4);">
+        提示：<b style="color:#4ade80;">绿色 +N</b> 表示相对上次刷新，该 token 被多调用了 N 次。
+        如果多个 token 都出现 +N，就证明轮询正常分散了请求。
+      </div>
+    `;
+
+    ghPrev = {};
+    data.tokens.forEach(t => {
+      ghPrev[t.index] = { coreUsed: t.core?.used, coreRemaining: t.core?.remaining };
+    });
+  } catch (e) {
+    tableEl.innerHTML = `<div style="color:#f87171;">加载失败: ${e.message}</div>`;
+  }
+}
+</script>
+</body>
+</html>

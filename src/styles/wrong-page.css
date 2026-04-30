@@ -1,0 +1,737 @@
+/* 错题本页 —— 独立 wc-* 体系，避免与 favorites-page 样式互相干扰 */
+
+.wrong-bg-gradient {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(239, 68, 68, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 40%, rgba(255, 107, 0, 0.08) 0%, transparent 45%) !important;
+}
+
+.wrong-hero-badge {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.25) !important;
+  color: #ff7a7a !important;
+}
+
+.wrong-highlight {
+  background: linear-gradient(90deg, #ef4444, #ff6b00) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+.wrong-toggle-btn,
+.wrong-practice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.wrong-toggle-btn:hover,
+.wrong-practice-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.wrong-toggle-btn.active {
+  background: linear-gradient(90deg, rgba(255, 107, 0, 0.3), rgba(239, 68, 68, 0.3));
+  border-color: rgba(255, 107, 0, 0.5);
+  color: #ffd5bd;
+  box-shadow: 0 0 18px rgba(255, 107, 0, 0.18);
+}
+
+.wrong-practice-btn.active {
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.25), rgba(124, 58, 237, 0.25));
+  border-color: rgba(0, 212, 255, 0.45);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.2);
+}
+
+.wrong-practice-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: rgba(0, 212, 255, 0.15);
+  color: #00d4ff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ================== 列表 ================== */
+.wc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ================== 卡片 ================== */
+.wc-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s, background 0.2s;
+  animation: historyCardIn 0.35s ease-out both;
+}
+
+.wc-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.wc-card.expanded {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.04);
+}
+
+.wc-card.high-freq {
+  border-color: rgba(255, 107, 0, 0.35);
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.05), rgba(239, 68, 68, 0.04));
+  position: relative;
+}
+
+.wc-card.high-freq::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #ff6b00, #ef4444);
+  pointer-events: none;
+}
+
+/* ================== 头部：flex 三列 ================== */
+.wc-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 18px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.wc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: color-mix(in srgb, var(--pill, #00d4ff) 15%, transparent);
+  color: var(--pill, #00d4ff);
+  border: 1px solid color-mix(in srgb, var(--pill, #00d4ff) 30%, transparent);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  height: 24px;
+  box-sizing: border-box;
+  line-height: 1;
+}
+
+.wc-pill svg {
+  flex-shrink: 0;
+}
+
+/* ================== meta：简单 block 堆叠，每行固定 min-height ================== */
+.wc-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block;
+}
+
+.wc-line {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+.wc-line + .wc-line {
+  margin-top: 5px;
+}
+
+.wc-line-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 22px;
+  line-height: 1.3;
+}
+
+.wc-repo {
+  color: #00d4ff;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  line-height: 1.3;
+}
+
+.wc-freq {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  background: linear-gradient(90deg, rgba(255, 107, 0, 0.25), rgba(239, 68, 68, 0.25));
+  color: #ffb08a;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  flex-shrink: 0;
+}
+
+.wc-freq-subtle {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.6);
+  border-color: transparent;
+  background-image: none;
+}
+
+.wc-line-sub {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  line-height: 1.5;
+  min-height: 18px;
+}
+
+.wc-line-preview {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+  min-height: 20px;
+}
+
+.wc-empty {
+  color: rgba(255, 255, 255, 0.35);
+  font-style: italic;
+}
+
+/* ================== 右侧操作按钮 ================== */
+.wc-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.55);
+  align-self: flex-start;
+}
+
+.wc-icon-btn {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.18s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wc-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.wc-icon-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.18);
+  color: #ff8a8a;
+}
+
+/* ================== 展开 body ================== */
+.wc-body {
+  padding: 16px 18px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wc-question {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  line-height: 1.65;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.wc-code-block {
+  margin: 0;
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #e8e8ea;
+  overflow-x: auto;
+  white-space: pre;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+/* ================== 提示框 ================== */
+.wc-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255, 217, 61, 0.08);
+  border: 1px solid rgba(255, 217, 61, 0.2);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.wc-hint-label {
+  color: #ffd93d;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+/* ================== 选项 ================== */
+.wc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wc-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.wc-option-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.wc-option-text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.wc-option.correct {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #c8f5e1;
+}
+
+.wc-option.correct .wc-option-idx {
+  background: rgba(16, 185, 129, 0.4);
+  color: #fff;
+}
+
+.wc-option.wrong {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ffd0d0;
+}
+
+.wc-option.wrong .wc-option-idx {
+  background: rgba(239, 68, 68, 0.4);
+  color: #fff;
+}
+
+.wc-tag {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wc-tag.correct-tag {
+  background: rgba(16, 185, 129, 0.25);
+  color: #6ee7b7;
+}
+
+.wc-tag.wrong-tag {
+  background: rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+}
+
+/* ================== 答案对比 ================== */
+.wc-answer-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.wc-answer-row {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.wc-answer-row.yours {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.wc-answer-row.yours.ok {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.wc-answer-row.yours.ok .wc-answer-label {
+  color: #6ee7b7;
+}
+
+.wc-answer-row.correct {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.wc-answer-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.wc-answer-row.yours .wc-answer-label { color: #fca5a5; }
+.wc-answer-row.correct .wc-answer-label { color: #6ee7b7; }
+
+.wc-answer-value {
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 500;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.wc-answer-value.missing {
+  color: rgba(255, 255, 255, 0.45);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.wc-answer-code {
+  margin: 0;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #e8e8ea;
+  overflow-x: auto;
+  white-space: pre;
+  word-break: normal;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.wc-answer-row.yours .wc-answer-code {
+  border-color: rgba(239, 68, 68, 0.22);
+}
+
+.wc-answer-row.yours.ok .wc-answer-code {
+  border-color: rgba(16, 185, 129, 0.22);
+}
+
+.wc-answer-row.correct .wc-answer-code {
+  border-color: rgba(16, 185, 129, 0.22);
+}
+
+/* ================== 解析 ================== */
+.wc-explanation {
+  padding: 10px 14px;
+  background: rgba(0, 212, 255, 0.05);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.wc-explanation-label {
+  color: #00d4ff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.wc-explanation-text {
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+/* ================== 重练模式：答题区 ================== */
+.wc-card.practice {
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.15) inset;
+}
+
+.wc-practice {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wc-options-interactive .wc-option {
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, transform 0.1s;
+  text-align: left;
+  font-family: inherit;
+}
+
+.wc-options-interactive button.wc-option {
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.wc-options-interactive button.wc-option:hover:not(:disabled):not(.correct):not(.wrong) {
+  background: rgba(0, 212, 255, 0.08);
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.wc-options-interactive button.wc-option.selected {
+  background: rgba(0, 212, 255, 0.12);
+  border-color: rgba(0, 212, 255, 0.45);
+  color: #fff;
+}
+
+.wc-options-interactive button.wc-option.selected .wc-option-idx {
+  background: rgba(0, 212, 255, 0.4);
+  color: #fff;
+}
+
+.wc-options-interactive button.wc-option:disabled {
+  cursor: default;
+}
+
+.wc-options-tf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.wc-options-tf .wc-option {
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.wc-practice-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wc-input,
+.wc-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13.5px;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.18s, background 0.18s;
+  font-family: inherit;
+}
+
+.wc-textarea {
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  resize: vertical;
+  min-height: 120px;
+  white-space: pre;
+}
+
+.wc-input:focus,
+.wc-textarea:focus {
+  border-color: rgba(0, 212, 255, 0.5);
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.12);
+}
+
+.wc-input:disabled,
+.wc-textarea:disabled {
+  opacity: 0.8;
+  cursor: default;
+}
+
+.wc-practice-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wc-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  background: linear-gradient(90deg, #00d4ff, #7c3aed);
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.wc-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.25);
+}
+
+.wc-submit-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wc-submit-btn.secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.wc-submit-btn.secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+.wc-submit-btn.success {
+  background: linear-gradient(90deg, #10b981, #00d4ff);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.wc-submit-btn.success:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+}
+
+.wc-practice-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wc-feedback-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.wc-feedback-banner.ok {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #6ee7b7;
+}
+
+.wc-feedback-banner.bad {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+
+.wc-prev-attempt {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 4px 2px;
+}
+
+.wc-prev-attempt-val {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.wc-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.wc-status-tag.correct-tag {
+  background: rgba(16, 185, 129, 0.25);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.wc-status-tag.wrong-tag {
+  background: rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* ================== 响应式 ================== */
+@media (max-width: 680px) {
+  .wc-answer-pair { grid-template-columns: 1fr; }
+  .wrong-toggle-btn,
+  .wrong-practice-btn { flex: 1; justify-content: center; }
+  .wc-tag { margin-left: 0; margin-top: 4px; }
+  .wc-option { flex-wrap: wrap; }
+  .wc-options-tf { grid-template-columns: 1fr; }
+  .wc-practice-actions .wc-submit-btn { flex: 1; justify-content: center; }
+}

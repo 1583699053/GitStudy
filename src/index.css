@@ -1,0 +1,45 @@
+/* 样式入口文件 */
+/* 
+ * 样式已拆分为多个模块文件
+ * - base.css: 基础样式、重置、通用组件
+ * - layout.css: 布局相关（代码编辑器、侧边栏等）
+ * - components.css: UI 组件（按钮、卡片、表单等
+ * - chat.css: AI 对话相关
+ * - auth.css: 登录/注册相关
+ * - modals.css: 弹窗相关（排行榜、历史记录等
+ * - animations.css: 动画效果
+ * - notebook.css: Notebook 视图和前置知
+ * - tour.css: 新手引导
+ * - theme.css: 主题切换
+ * - demo.css: 演示模式
+ * - homepage.css: 首页样式
+ * - loading-screen.css: 创意加载屏幕
+ */
+
+@import './styles/base.css';
+@import './styles/layout.css';
+@import './styles/components.css';
+@import './styles/chat.css';
+@import './styles/auth.css';
+@import './styles/modals.css';
+@import './styles/animations.css';
+@import './styles/notebook.css';
+@import './styles/tour.css';
+@import './styles/theme.css';
+@import './styles/demo.css';
+@import './styles/homepage.css';
+@import './styles/homepage-hero.css';
+@import './styles/homepage-cta.css';
+@import './styles/loading-screen.css';
+@import './styles/calltree.css';
+@import './styles/debug.css';
+@import './styles/slides.css';
+@import './styles/file-overview-graph.css';
+@import './styles/profile.css';
+@import './styles/history-page.css';
+@import './styles/favorites-page.css';
+@import './styles/wrong-page.css';
+@import './styles/article-mode.css';
+@import './styles/lab-mode.css';
+@import './styles/lab-controls.css';
+@import './styles/lab-templates.css';

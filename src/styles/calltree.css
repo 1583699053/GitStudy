@@ -1,0 +1,189 @@
+/* 调用关系浮窗 */
+.call-info-popup {
+  position: absolute;
+  z-index: 100;
+  width: 390px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #1e1e2e;
+  border: 1px solid rgba(102, 126, 234, 0.3);
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(102, 126, 234, 0.1);
+  font-size: 0.85rem;
+  animation: popupFadeIn 0.15s ease-out;
+}
+
+@keyframes popupFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.call-info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(102, 126, 234, 0.08);
+  border-radius: 10px 10px 0 0;
+}
+
+.call-info-func-name {
+  color: #e8d44d;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.call-info-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.call-info-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.call-info-desc {
+  padding: 8px 12px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.82rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.call-info-params {
+  padding: 6px 12px;
+  color: #9cdcfe;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.call-info-section {
+  padding: 8px 0;
+}
+
+.call-info-section-title {
+  padding: 4px 12px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.call-info-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.call-info-item:hover {
+  background: rgba(102, 126, 234, 0.12);
+}
+
+.call-info-item-name {
+  color: #dcdcaa;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.83rem;
+}
+
+.call-info-item-file {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.75rem;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+/* CodeLens 样式覆盖 */
+.editor-container .monaco-editor .codelens-decoration > a,
+.editor-container .monaco-editor .codelens-decoration > span {
+  color: rgba(0, 212, 255, 0.85) !important;
+  font-size: 11px !important;
+}
+
+.editor-container .monaco-editor .codelens-decoration > a:hover {
+  color: rgba(0, 212, 255, 1) !important;
+}
+
+/* Notebook 视图中的调用关系标签 */
+.cell-calltree-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 16px 2px;
+}
+
+.calltree-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  background: rgba(102, 126, 234, 0.1);
+  border: 1px solid rgba(102, 126, 234, 0.25);
+  border-radius: 12px;
+  color: #dcdcaa;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.calltree-badge:hover {
+  background: rgba(102, 126, 234, 0.2);
+  border-color: rgba(102, 126, 234, 0.5);
+}
+
+.badge-count {
+  font-size: 0.7rem;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-family: system-ui, sans-serif;
+}
+
+.badge-count.up {
+  color: #4ec9b0;
+}
+
+.badge-count.down {
+  color: #ce9178;
+}
+
+/* 编辑器头部调用树状态 */
+.calltree-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.calltree-status.loading {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.calltree-status.loading .spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.calltree-status.ready {
+  color: #4ec9b0;
+  background: rgba(78, 201, 176, 0.1);
+}

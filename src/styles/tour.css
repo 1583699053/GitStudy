@@ -1,0 +1,151 @@
+/* 新手引导样式 */
+
+.tour-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+}
+
+/* 高亮区域 - box-shadow 实现镂空效果 */
+.tour-spotlight {
+  position: fixed;
+  border-radius: 8px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(255, 255, 255, 0.1);
+  border: 2px solid #00d4ff;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 1001;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.tour-tooltip {
+  position: fixed;
+  background: #1e1e2e;
+  border-radius: 12px;
+  padding: 20px;
+  width: 320px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  z-index: 1002;
+  animation: tourFadeIn 0.3s ease;
+}
+
+/* 提示框箭*/
+.tour-tooltip::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #1e1e2e;
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  transform: rotate(45deg);
+}
+
+.tour-tooltip.position-right::before {
+  left: -7px;
+  top: 30px;
+  border-right: none;
+  border-top: none;
+}
+
+.tour-tooltip.position-left::before {
+  right: -7px;
+  top: 30px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.tour-tooltip.position-bottom::before {
+  top: -7px;
+  left: 50%;
+  margin-left: -6px;
+  border-bottom: none;
+  border-right: none;
+}
+
+.tour-tooltip.position-top::before {
+  bottom: -7px;
+  left: 50%;
+  margin-left: -6px;
+  border-top: none;
+  border-left: none;
+}
+
+@keyframes tourFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tour-content h3 {
+  color: #00d4ff;
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+.tour-content p {
+  color: #ccc;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.tour-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tour-progress {
+  color: #666;
+  font-size: 13px;
+}
+
+.tour-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.tour-skip {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #888;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.tour-skip:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ccc;
+}
+
+.tour-next {
+  padding: 10px 24px;
+  background: linear-gradient(90deg, #00d4ff, #7c3aed);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.tour-next:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}

@@ -1,0 +1,295 @@
+/* 赛博朋克 3D 大厦样式 */
+
+.cyber-building-container {
+  position: relative;
+  height: 200vh;
+  width: 100%;
+}
+
+.cyber-building-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  /* 和页面背景一致 */
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.cyber-canvas-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+/* 加载提示 */
+.cyber-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: #00d4ff;
+}
+
+.cyber-loading .spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 楼层信息覆盖层 */
+.cyber-floor-info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  padding: 20px;
+}
+
+.cyber-floor-info.visible {
+  pointer-events: auto;
+}
+
+/* 左右布局 */
+.floor-layout {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: 92%;
+  max-width: 1200px;
+  height: 80vh;
+}
+
+.floor-layout.text-right {
+  flex-direction: row-reverse;
+}
+
+/* 文字侧 */
+.floor-text-side {
+  flex: 0 0 280px;
+}
+
+.cyber-floor-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.cyber-floor-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border: 1px solid;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.cyber-floor-info h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0 0 10px 0;
+  text-shadow: 0 0 30px currentColor;
+}
+
+.cyber-floor-info p {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.cyber-floor-number {
+  font-size: 5rem;
+  font-weight: 900;
+  opacity: 0.08;
+  font-family: 'Courier New', monospace;
+  margin-top: 10px;
+}
+
+/* 功能区侧 */
+.floor-content-side {
+  flex: 1;
+  min-width: 0;
+  max-height: 75vh;
+  overflow: hidden;
+}
+
+/* 楼层预览通用样式 */
+.floor-preview {
+  width: 100%;
+  max-height: 75vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: rgba(15, 15, 30, 0.95);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.1);
+}
+
+/* 搜索截图 */
+.floor-preview.search-preview {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.floor-preview.search-preview img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.15);
+}
+
+/* 前置知识和代码编辑器预览 */
+.floor-preview.prereq-preview,
+.floor-preview.code-editor-preview {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.floor-preview .code-editor-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 75vh;
+}
+
+.floor-preview .prerequisites-view,
+.floor-preview .notebook-view {
+  overflow-y: auto;
+  flex: 1;
+  max-height: calc(75vh - 80px);
+}
+
+.floor-preview .editor-container {
+  flex: 1;
+  height: calc(75vh - 80px);
+  min-height: 400px;
+}
+
+/* 做题预览 */
+.floor-preview.quiz-preview {
+  padding: 20px;
+}
+
+.floor-preview.quiz-preview .quiz-section {
+  margin: 0;
+  padding: 0;
+}
+
+/* 滚动条样式 */
+.floor-preview::-webkit-scrollbar,
+.floor-preview .prerequisites-view::-webkit-scrollbar,
+.floor-preview .notebook-view::-webkit-scrollbar {
+  width: 6px;
+}
+
+.floor-preview::-webkit-scrollbar-track,
+.floor-preview .prerequisites-view::-webkit-scrollbar-track,
+.floor-preview .notebook-view::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.floor-preview::-webkit-scrollbar-thumb,
+.floor-preview .prerequisites-view::-webkit-scrollbar-thumb,
+.floor-preview .notebook-view::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 3px;
+}
+
+/* 滚动提示 */
+.cyber-scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 1;
+  transition: all 0.5s;
+}
+
+.cyber-scroll-hint.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cyber-mouse {
+  width: 24px;
+  height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  position: relative;
+}
+
+.cyber-mouse::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  background: #00d4ff;
+  border-radius: 2px;
+  animation: mouseScroll 1.5s ease-in-out infinite;
+}
+
+@keyframes mouseScroll {
+  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+  50% { transform: translateX(-50%) translateY(12px); opacity: 0.3; }
+}
+
+.cyber-scroll-hint span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .floor-layout {
+    flex-direction: column !important;
+    gap: 20px;
+    height: auto;
+  }
+  
+  .floor-text-side {
+    flex: none;
+    text-align: center;
+  }
+  
+  .cyber-floor-info h2 {
+    font-size: 1.6rem;
+  }
+  
+  .cyber-floor-number {
+    display: none;
+  }
+  
+  .floor-content-side {
+    max-height: 50vh;
+  }
+  
+  .floor-preview {
+    max-height: 50vh;
+  }
+}
