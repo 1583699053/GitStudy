@@ -2,13 +2,12 @@
 
 > 输入任意 GitHub 项目地址，AI 自动识别核心代码文件、生成中文注释、设计学习题目、开启代码对话，让学习开源项目像做题一样简单。
 
-<!-- 封面图占位 -->
-<!-- ![GitStudy Cover](docs/assets/cover.png) -->
+![GitStudy Cover](docs/cover.png)
 
 ## 🎬 功能演示
 
 <!-- 视频/GIF 占位 -->
-<!-- ![Demo](docs/assets/demo.gif) -->
+<!-- ![Demo](docs/demo.gif) -->
 
 ### 核心流程
 1. **搜索项目** — 输入关键词搜索 GitHub 上的开源项目
