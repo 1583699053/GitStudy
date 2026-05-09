@@ -6,8 +6,10 @@
 
 ## 🎬 功能演示
 
-<!-- 视频/GIF 占位 -->
-<!-- ![Demo](docs/demo.gif) -->
+<video src="https://github.com/Qian-Anton/GitStudy/releases/download/v1.0/Intro.mp4"
+      controls
+      width="600">
+</video>
 
 ### 核心流程
 1. **搜索项目** — 输入关键词搜索 GitHub 上的开源项目
